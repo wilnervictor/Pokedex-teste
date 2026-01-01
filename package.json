@@ -1,0 +1,20 @@
+{
+  "name": "vite-codigo-hiago",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "lint": "eslint .",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "^16.5.0",
+    "prettier": "3.7.4",
+    "vite": "^7.2.4"
+  }
+}

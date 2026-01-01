@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/variables.css" />
+    <link rel="stylesheet" href="src/head.css" />
+    <link rel="stylesheet" href="src/mainPage.css" />
+    <script type="module" src="src/app/main.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔴</text></svg>"
+    />
+    <title>Pokédex</title>
+  </head>
+  <body>
+    <!-- Header Fixo -->
+    <header
+      class="header"
+      role="banner"
+      aria-label="Cabeçalho da Pokédex FireRed"
+    >
+      <div class="container">
+        <div class="header-content">
+          <!-- Logo e Menu Hambúrguer -->
+          <div class="header-left">
+            <button
+              class="hamburger-btn"
+              id="hamburgerBtn"
+              aria-label="Abrir menu de navegação"
+              aria-expanded="false"
+            >
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+            <div class="logo" aria-label="Logo da Pokédex FireRed">
+              <h1 id="mainTitle">
+                <i class="fas fa-fire-alt" aria-hidden="true"></i
+                ><a href="#" class="active" aria-current="page">
+                  Pokédex FireRed</a
+                >
+              </h1>
+              <span class="subtitle"><a href="#">Pokémon 1-386</a></span>
+            </div>
+          </div>
+
+          <!-- Barra de Pesquisa -->
+          <div
+            class="search-container"
+            role="search"
+            aria-label="Busca de Pokémon"
+          >
+            <div class="search-wrapper">
+              <i class="fas fa-search search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Buscar Pokémon por nome, número ou tipo..."
+                aria-label="Campo de busca de Pokémon por nome, número ou tipo"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="searchResults"
+                aria-describedby="searchInputDesc"
+              />
+              <span id="searchInputDesc" class="sr-only"
+                >Digite o nome, número ou tipo do Pokémon para buscar.
+                Resultados aparecerão abaixo.</span
+              >
+              <button
+                id="clearSearch"
+                class="clear-search-btn"
+                aria-label="Limpar busca"
+                style="display: none"
+              >
+                <i class="fas fa-times" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div
+              id="searchResults"
+              class="search-results"
+              role="listbox"
+              aria-label="Resultados da busca de Pokémon"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <!-- Controles -->
+          <div class="header-controls">
+            <button
+              id="toggleTheme"
+              class="theme-toggle"
+              aria-label="Alternar entre tema claro e escuro"
+            >
+              <i class="fas fa-moon" aria-hidden="true"></i>
+              <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
+            <button
+              id="toggleFavoritesView"
+              class="favorites-toggle"
+              aria-label="Ver Pokémon favoritos"
+            >
+              <i class="fas fa-star" aria-hidden="true"></i>
+              <span class="favorites-count" id="favoritesCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <nav
+          class="nav-menu"
+          id="navMenu"
+          aria-hidden="true"
+          role="navigation"
+          aria-label="Menu de navegação principal"
+        >
+          <ul class="nav-list">
+            <li>
+              <a href="#" id="navAll" class="nav-link active" data-filter="all"
+                ><i class="fas fa-th"></i> Todos Pokémon</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                id="navFavorites"
+                class="nav-link"
+                data-filter="favorites"
+                ><i class="fas fa-star"></i> Favoritos</a
+              >
+            </li>
+            <li class="nav-divider"></li>
+            <li><span class="nav-category">Filtrar por Tipo:</span></li>
+            <li>
+              <a href="#" class="nav-link" data-filter="fire"
+                ><i class="fas fa-fire"></i> Fogo</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="water"
+                ><i class="fas fa-tint"></i> Água</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="grass"
+                ><i class="fas fa-leaf"></i> Grama</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="electric"
+                ><i class="fas fa-bolt"></i> Elétrico</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="psychic"
+                ><i class="fas fa-brain"></i> Psíquico</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="ice"
+                ><i class="fas fa-snowflake"></i> Gelo</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="fighting"
+                ><i class="fas fa-fist-raised"></i> Lutador</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="poison"
+                ><i class="fas fa-skull-crossbones"></i> Veneno</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="ground"
+                ><i class="fas fa-mountain"></i> Terra</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="flying"
+                ><i class="fas fa-dove"></i> Voador</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="bug"
+                ><i class="fas fa-bug"></i> Inseto</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="rock"
+                ><i class="fas fa-gem"></i> Pedra</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="ghost"
+                ><i class="fas fa-ghost"></i> Fantasma</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="dragon"
+                ><i class="fas fa-dragon"></i> Dragão</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="dark"
+                ><i class="fas fa-moon"></i> Sombrio</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="steel"
+                ><i class="fas fa-cog"></i> Aço</a
+              >
+            </li>
+            <li>
+              <a href="#" class="nav-link" data-filter="fairy"
+                ><i class="fas fa-star"></i> Fada</a
+              >
+            </li>
+            <li class="nav-divider"></li>
+            <li>
+              <a href="#" id="navAbout" class="nav-link" data-filter="about"
+                ><i class="fas fa-info-circle"></i> Sobre</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      class="main-content"
+      role="main"
+      aria-label="Conteúdo principal da Pokédex"
+    >
+      <div class="container__main">
+        <!-- Controles de Status e Visualização -->
+        <div
+          class="page-status"
+          aria-label="Controles de status e visualização da página"
+        >
+          <div class="status-info">
+            <span id="pokemonCount" class="count-badge">386 Pokémon</span>
+            <span id="statusMessage" class="status-message"
+              >Carregando dados...</span
+            >
+            <div
+              id="loadingProgress"
+              class="loading-progress"
+              style="display: none"
+            >
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-text" id="progressText">0%</span>
+            </div>
+          </div>
+          <div class="view-controls">
+            <button
+              id="viewGrid"
+              class="view-btn active"
+              aria-label="Visualização em grade"
+            >
+              <i class="fas fa-th-large"></i>
+            </button>
+            <button
+              id="viewList"
+              class="view-btn"
+              aria-label="Visualização em lista"
+            >
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Skeleton Loaders -->
+        <div
+          id="skeletonContainer"
+          class="pokemon-grid"
+          aria-label="Carregando Pokémon"
+          aria-busy="true"
+        >
+          <!-- Carregado via JavaScript -->
+        </div>
+
+        <!-- Container de Pokémon -->
+        <div
+          id="pokemonContainer"
+          class="pokemon-grid"
+          aria-label="Lista de Pokémon"
+        >
+          <!-- Carregado via JavaScript -->
+        </div>
+
+        <!-- Mensagens de Estado -->
+        <div
+          id="noResults"
+          class="no-results"
+          style="display: none"
+          role="alert"
+          aria-live="assertive"
+          aria-label="Nenhum resultado encontrado"
+        >
+          <div class="no-results-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Nenhum Pokémon encontrado</h3>
+          <p>Tente buscar por nome, número ou tipo diferente.</p>
+          <button id="resetFilters" class="btn-primary">
+            <i class="fas fa-redo"></i> Mostrar todos
+          </button>
+        </div>
+
+        <div
+          id="noFavorites"
+          class="no-results"
+          style="display: none"
+          role="alert"
+          aria-live="assertive"
+          aria-label="Nenhum favorito encontrado"
+        >
+          <div class="no-results-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Nenhum Pokémon favoritado</h3>
+          <p>Adicione favoritos clicando no ícone de estrela nos cards.</p>
+          <button id="showAllFromFavorites" class="btn-primary">
+            <i class="fas fa-th"></i> Ver todos
+          </button>
+        </div>
+
+        <div
+          id="errorMessage"
+          class="no-results"
+          style="display: none"
+          role="alert"
+          aria-live="assertive"
+          aria-label="Erro ao carregar Pokémon"
+        >
+          <div class="no-results-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <h3>Erro ao carregar Pokémon</h3>
+          <p id="errorText">Não foi possível carregar os dados dos Pokémon.</p>
+          <button id="retryLoad" class="btn-primary">
+            <i class="fas fa-redo"></i> Tentar novamente
+          </button>
+          <button id="useOfflineMode" class="btn-secondary">
+            <i class="fas fa-wifi-slash"></i> Usar modo offline
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de Detalhes -->
+    <div
+      id="pokemonModal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalDescription"
+      tabindex="-1"
+      aria-label="Detalhes do Pokémon"
+    >
+      <div class="modal-overlay" tabindex="-1"></div>
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="modalClose"
+          aria-label="Fechar detalhes do Pokémon"
+        >
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div class="modal-body" id="modalBody">
+          <!-- Conteúdo dinâmico -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificação -->
+    <div
+      id="notification"
+      class="notification"
+      aria-live="polite"
+      aria-atomic="true"
+      aria-label="Notificação"
+    >
+      <!-- Elemento oculto para leitores de tela -->
+      <span class="sr-only" id="notificationDesc"
+        >Notificações importantes aparecerão aqui.</span
+      >
+      <div class="notification-content">
+        <span class="notification-message"></span>
+        <button class="notification-close" aria-label="Fechar notificação">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
